@@ -172,7 +172,7 @@ button,a{touch-action:manipulation}
   content:"";position:absolute;top:0;bottom:0;left:0;width:2px;border-radius:2px;pointer-events:none;
   background:var(--c);box-shadow:0 0 14px 3px var(--c);animation:scan 1.1s cubic-bezier(.4,0,.2,1) both;
 }
-.ready .panel.on :is(.row,.grid>.btn,.split,.fact,.glabel,.quote,.fail,.sub,.hl){
+.ready .panel.on :is(.row,.grid>.btn,.split,.fact,.glabel,.quote,.fail,.sub,.hl,.bal-total,.acct){
   animation:rise .7s cubic-bezier(.22,1,.36,1) backwards;animation-delay:calc(var(--i,0)*100ms + 450ms);
 }
 @keyframes wipe{from{clip-path:inset(-20px 100% -20px -20px)}to{clip-path:inset(-20px 0 -20px -20px)}}
@@ -214,6 +214,42 @@ button,a{touch-action:manipulation}
 .fact.no .fi{color:var(--r);border-color:var(--r);background:rgba(255,0,85,.1)}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
 .chip{padding:3px 10px;border-radius:999px;border:1px solid var(--c);color:var(--c);font-size:.72rem;font-weight:bold}
+
+/* Баланс */
+.bal-total{position:relative;overflow:hidden;text-align:center;padding:16px 10px 8px;border:1px solid var(--g);border-radius:12px;background:linear-gradient(180deg,rgba(0,255,135,.12),rgba(0,0,0,.25));box-shadow:inset 0 0 18px rgba(0,255,135,.12)}
+.bal-total::after{content:"";position:absolute;left:0;right:0;height:40%;top:-40%;background:linear-gradient(180deg,transparent,rgba(96,239,255,.12),transparent);animation:balscan 4s linear infinite;pointer-events:none}
+@keyframes balscan{to{top:110%}}
+.bal-lbl{display:flex;align-items:center;justify-content:center;gap:8px;color:var(--c);font-size:.68rem;font-weight:bold;letter-spacing:2px}
+.live{width:8px;height:8px;border-radius:50%;background:var(--r);box-shadow:0 0 8px var(--r);animation:blink 1s infinite}
+.bal-num{margin:8px 0 2px;font-size:clamp(1.5rem,8.4vw,2.3rem);font-weight:900;letter-spacing:1px;color:#fff;font-variant-numeric:tabular-nums;text-shadow:0 0 14px rgba(0,255,135,.6);transition:color .25s,text-shadow .25s}
+.bal-num.up{color:var(--g);text-shadow:0 0 22px var(--g)}
+.bal-num.dn{color:var(--r);text-shadow:0 0 22px var(--r)}
+.delta{font-size:.8rem;font-weight:bold;font-variant-numeric:tabular-nums}
+.up-c{color:var(--g)}.dn-c{color:var(--r)}
+.chart{display:block;width:100%;height:90px;margin-top:10px}
+.chart path{vector-effect:non-scaling-stroke}
+.chart .l{fill:none;stroke:var(--g);stroke-width:2;stroke-linejoin:round;filter:drop-shadow(0 0 4px var(--g))}
+.chart .a{fill:rgba(0,255,135,.15);stroke:none}
+.chart.dn .l{stroke:var(--r);filter:drop-shadow(0 0 4px var(--r))}
+.chart.dn .a{fill:rgba(255,0,85,.15)}
+.acct{position:relative;overflow:hidden;display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:center;margin-top:10px;padding:12px 12px 8px 16px;border:1px solid rgba(0,255,135,.3);border-radius:10px;background:rgba(0,255,135,.05)}
+.acct::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--ac);box-shadow:0 0 12px var(--ac)}
+.acct .nm{color:#fff;font-weight:900;font-size:.8rem;letter-spacing:1px}
+.acct .tk{color:var(--ac);font-size:.62rem;letter-spacing:1.5px}
+.acct .av{grid-row:1/3;grid-column:2;text-align:right;color:#fff;font-weight:900;font-size:.95rem;font-variant-numeric:tabular-nums}
+.acct .ch{font-size:.7rem;font-weight:bold;text-align:right;grid-column:2}
+.acct svg{grid-column:1/-1;width:100%;height:30px;margin-top:4px}
+.acct svg path{fill:none;stroke:var(--ac);stroke-width:1.6;stroke-linejoin:round;vector-effect:non-scaling-stroke;opacity:.9}
+
+.periods{display:flex;justify-content:center;gap:6px;margin-top:10px}
+.periods button{padding:4px 12px;border-radius:999px;border:1px solid rgba(96,239,255,.45);color:var(--c);font-size:.7rem;font-weight:bold;letter-spacing:1px;transition:background .2s,box-shadow .2s,border-color .2s}
+.periods button.on{background:rgba(96,239,255,.18);border-color:var(--c);box-shadow:0 0 10px rgba(96,239,255,.4)}
+.feed{height:204px;overflow:hidden;border:1px solid rgba(0,255,135,.3);border-radius:10px;background:rgba(0,0,0,.35)}
+.deal{display:flex;align-items:center;justify-content:space-between;gap:8px;height:34px;padding:0 10px;font-size:.72rem;border-bottom:1px solid rgba(0,255,135,.12)}
+.deal .d-t{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#fff}
+.deal .d-v{flex:none;font-weight:900;font-variant-numeric:tabular-nums}
+.deal.new{animation:dealin .55s cubic-bezier(.22,1,.36,1)}
+@keyframes dealin{from{opacity:0;transform:translateY(-14px);background:rgba(96,239,255,.25)}to{opacity:1;transform:none;background:transparent}}
 
 /* Музыка */
 .side{overflow-y:auto;overscroll-behavior:contain}
@@ -379,6 +415,24 @@ button,a{touch-action:manipulation}
           <div class="row"><span class="lbl" data-i="b_now">Сейчас:</span><span class="info-val" data-i="b_nowv">Участник RS, создатель канала «Бардак V2»</span></div>
           <span class="fail" data-i="b_fail">СИСТЕМА СЛОМАНА</span>
         </div>
+        <div class="card" style="margin-top:14px">
+          <div class="card-head">
+            <div class="ico"><svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg></div>
+            <div><h2 data-i="bal_h">КАПИТАЛ &amp; СЧЕТА</h2><p data-i="bal_sub">котировки мультивселенной в реальном времени</p></div>
+          </div>
+          <div class="bal-total">
+            <div class="bal-lbl"><i class="live"></i><span data-i="bal_total">ОБЩИЙ БАЛАНС</span></div>
+            <div class="bal-num" id="balNum">$900,000,000</div>
+            <div class="delta" id="balDelta"></div>
+            <div class="periods" id="balPeriods"><button class="on" data-p="0" data-i="bal_p1">1 МИН</button><button data-p="1" data-i="bal_p2">1 ЧАС</button><button data-p="2" data-i="bal_p3">1 ДЕНЬ</button></div>
+            <svg class="chart" id="balChart" viewBox="0 0 100 40" preserveAspectRatio="none"><path class="a"/><path class="l"/></svg>
+          </div>
+          <span class="glabel" data-i="bal_acc">Счета</span>
+          <div id="accList"></div>
+          <span class="glabel" data-i="bal_feed">Лента сделок</span>
+          <div class="feed" id="feed"></div>
+          <div class="quote" data-i="bal_note">Да, я богат. И чо?</div>
+        </div>
       </section>
 
       <!-- КОНТАКТЫ -->
@@ -482,6 +536,7 @@ button,a{touch-action:manipulation}
           <div class="quote" data-i="f_quote">"Полное экзистенциальное выгорание и 100% ощущение себя Риком Санчезом из измерения C-137. Вселенной на всё похер..."</div>
         </div>
       </section>
+
     </div>
   </main>
 </div>
@@ -653,7 +708,7 @@ function typeTitle(s){
 
 /* ---------- Порядок появления элементов ---------- */
 document.querySelectorAll('.panel').forEach(p =>
-  p.querySelectorAll('.row,.grid>.btn,.split,.fact,.glabel,.quote,.fail,.sub,.hl')
+  p.querySelectorAll('.row,.grid>.btn,.split,.fact,.glabel,.quote,.fail,.sub,.hl,.bal-total')
     .forEach((el, i) => el.style.setProperty('--i', i)));
 
 /* ---------- Копирование ---------- */
@@ -732,7 +787,7 @@ boot.addEventListener('pointerdown', finishBoot);
 const DICT = {
  ru:{
   native:'РУССКИЙ',
-  nav_bio:'БИОГРАФИЯ',nav_contacts:'КОНТАКТЫ',nav_projects:'ПРОЕКТЫ',nav_facts:'ФАКТЫ',
+  nav_bio:'БИОГРАФИЯ',nav_contacts:'КОНТАКТЫ',nav_projects:'ПРОЕКТЫ',nav_facts:'ФАКТЫ',nav_bal:'БАЛАНС',
   brand_sub:'ПОРТАЛЬНЫЙ ТЕРМИНАЛ',status:'[ ПОРТАЛЬНЫЙ ТЕРМИНАЛ АКТИВЕН ]',lang_lbl:'ЯЗЫК',
   bio_sub:'досье объекта',b_id:'Идентификатор объекта:',b_idv:'Иван (VANO)',b_age:'Возраст:',b_agev:'19 лет',
   b_loc:'Дислокация:',b_locv:'Россия ➔ Абхазия',b_st:'Статус:',
@@ -748,6 +803,9 @@ const DICT = {
   f_cheap:'Скупердяй',f_lazy:'Ленивый, но ответственный',f_cook:'Умею готовить и справляться с бытом',
   f_prof:'Могу скопировать любую профессию',
   f_quote:'"Полное экзистенциальное выгорание и 100% ощущение себя Риком Санчезом из измерения C-137. Вселенной на всё похер..."',
+  bal_h:'КАПИТАЛ & СЧЕТА',bal_sub:'котировки мультивселенной в реальном времени',bal_total:'ОБЩИЙ БАЛАНС',bal_acc:'Счета',bal_sess:'за сессию',
+  bal_note:'Да, я богат. И чо?',bal_feed:'Лента сделок',bal_p1:'1 МИН',bal_p2:'1 ЧАС',bal_p3:'1 ДЕНЬ',bal_d1:'за минуту',bal_d2:'за час',bal_d3:'за сутки',
+  a1:'ОСНОВНОЙ СЧЁТ',a2:'ПОРТАЛЬНЫЙ ФОНД',a3:'ШМЕКЕЛИ',a4:'КРИПТА $RICK',a5:'ЗАНАЧКА СКУПЕРДЯЯ',
   boot_portal:'ПОРТАЛ C-137',boot_hint:'тап — пропустить',acc_t:'ДОСТУП РАЗРЕШЁН',acc_s:'все системы в норме',
   steps:['ИНИЦИАЛИЗАЦИЯ ПОРТАЛА C-137','СКАНИРОВАНИЕ ИЗМЕРЕНИЙ','КАЛИБРОВКА ПОРТАЛЬНОЙ ПУШКИ','ПРОВЕРКА ДОСТУПА','ЗАГРУЗКА ПРОФИЛЯ VANO'],
   copied:'Скопировано: ',copyfail:'Не удалось скопировать',open_menu:'Открыть меню',menu:'Меню',copy:'Скопировать',
@@ -755,7 +813,7 @@ const DICT = {
  },
  en:{
   native:'ENGLISH',
-  nav_bio:'BIOGRAPHY',nav_contacts:'CONTACTS',nav_projects:'PROJECTS',nav_facts:'FACTS',
+  nav_bio:'BIOGRAPHY',nav_contacts:'CONTACTS',nav_projects:'PROJECTS',nav_facts:'FACTS',nav_bal:'BALANCE',
   brand_sub:'PORTAL TERMINAL',status:'[ PORTAL TERMINAL ONLINE ]',lang_lbl:'LANGUAGE',
   bio_sub:'subject file',b_id:'Subject ID:',b_idv:'Ivan (VANO)',b_age:'Age:',b_agev:'19 years old',
   b_loc:'Location:',b_locv:'Russia ➔ Abkhazia',b_st:'Status:',
@@ -771,6 +829,9 @@ const DICT = {
   f_cheap:'Penny-pincher',f_lazy:'Lazy, but responsible',f_cook:'Can cook and handle household chores',
   f_prof:'Can copy any profession',
   f_quote:'“Total existential burnout and a 100% feeling of being Rick Sanchez from dimension C-137. The universe couldn’t care less...”',
+  bal_h:'CAPITAL & ACCOUNTS',bal_sub:'multiverse market quotes, live',bal_total:'TOTAL BALANCE',bal_acc:'Accounts',bal_sess:'this session',
+  bal_note:'Yeah, I’m rich. So what?',bal_feed:'Live deals',bal_p1:'1 MIN',bal_p2:'1 HOUR',bal_p3:'1 DAY',bal_d1:'past minute',bal_d2:'past hour',bal_d3:'past day',
+  a1:'MAIN ACCOUNT',a2:'PORTAL FUND',a3:'SCHMECKLES',a4:'$RICK CRYPTO',a5:'PENNY-PINCHER STASH',
   boot_portal:'PORTAL C-137',boot_hint:'tap to skip',acc_t:'ACCESS GRANTED',acc_s:'all systems nominal',
   steps:['INITIALIZING PORTAL C-137','SCANNING DIMENSIONS','CALIBRATING PORTAL GUN','VERIFYING ACCESS','LOADING PROFILE VANO'],
   copied:'Copied: ',copyfail:'Copy failed',open_menu:'Open menu',menu:'Menu',copy:'Copy',
@@ -947,7 +1008,130 @@ document.addEventListener('visibilitychange', () => {
   if (!wanted) return;
   document.hidden ? stopSynth() : startSynth();
 });
+
+/* ---------- Баланс: рынок колеблется вокруг $900 000 000 ---------- */
+(function(){
+  /* b — база счёта (в сумме 900 млн), s — волатильность */
+  const ACC = [
+    {k:'a1', tk:'C137 · USD',     b:412e6, s:.0015, c:'#00ff87'},
+    {k:'a2', tk:'PORTAL · FND',   b:238e6, s:.003,  c:'#60efff'},
+    {k:'a3', tk:'SCHM · GOLD',    b:146e6, s:.006,  c:'#ffd24a'},
+    {k:'a4', tk:'$RICK · CRYPTO', b:74e6,  s:.014,  c:'#ff4fd8'},
+    {k:'a5', tk:'STASH · COLD',   b:30e6,  s:.0005, c:'#a5b4fc'}
+  ];
+  const fmt = n => '$' + Math.round(n).toLocaleString('en-US');
+  const sgn = n => n >= 0 ? '+' : '−';
+  const randn = () => { let u = 0; for (let i = 0; i < 4; i++) u += Math.random(); return (u - 2) * 1.73; };
+  const spark = (h, w, hh, close) => {
+    const mn = Math.min(...h), mx = Math.max(...h), r = (mx - mn) || 1;
+    const d = h.map((v, i) => (i ? 'L' : 'M') + (i / (h.length - 1) * w).toFixed(2) + ' ' + (hh - ((v - mn) / r * .86 + .07) * hh).toFixed(2)).join('');
+    return close ? d + 'L' + w + ' ' + hh + 'L0 ' + hh + 'Z' : d;
+  };
+  const step = a => {
+    a.v += (a.b - a.v) * .04 + a.b * a.s * randn();
+    if (Math.random() < .05) a.v += a.b * a.s * 3.5 * (Math.random() < .5 ? -1 : 1);  // резкий скачок
+    a.h.push(a.v); a.h.shift();
+  };
+
+  const list = document.getElementById('accList');
+  ACC.forEach((a, i) => {
+    a.v = a.b; a.h = Array(40).fill(a.b);
+    for (let n = 0; n < 40; n++) step(a);
+    a.open = a.h[0]; a.prev = a.v;
+    const el = document.createElement('div');
+    el.className = 'acct'; el.style.setProperty('--ac', a.c); el.style.setProperty('--i', i + 4);
+    el.innerHTML = '<div><div class="nm" data-i="' + a.k + '"></div><div class="tk">' + a.tk + '</div></div><div class="av"></div><div class="ch"></div><svg viewBox="0 0 100 30" preserveAspectRatio="none"><path/></svg>';
+    el.querySelector('.nm').textContent = DICT[lang][a.k];
+    list.appendChild(el); a.el = el;
+  });
+
+  const total = () => ACC.reduce((s, a) => s + a.v, 0);
+  const gen = sig => {                       // история: блуждание вокруг $900M, последняя точка = сейчас
+    let v = 900e6; const w = [];
+    for (let i = 0; i < 60; i++){ v += (900e6 - v) * .06 + 900e6 * sig * randn(); w.push(v); }
+    const off = total() - w[59]; return w.map(x => x + off);
+  };
+  const SER = [gen(.0008), gen(.0025), gen(.006)];   // 1 мин / 1 час / 1 день
+  const EVERY = [1, 20, 80];                          // как часто добавляется новая точка (в тиках)
+  let per = 0, tickN = 0, tPrev = total(), ft;
+  const num = document.getElementById('balNum'), dl = document.getElementById('balDelta'), chart = document.getElementById('balChart');
+
+  function render(){
+    ACC.forEach(a => {
+      const up = a.v >= a.prev, pc = (a.v - a.open) / a.open * 100;
+      a.el.querySelector('.av').textContent = fmt(a.v);
+      const ch = a.el.querySelector('.ch');
+      ch.textContent = (pc >= 0 ? '▲ ' : '▼ ') + sgn(pc) + Math.abs(pc).toFixed(2) + '%';
+      ch.className = 'ch ' + (pc >= 0 ? 'up-c' : 'dn-c');
+      a.el.querySelector('path').setAttribute('d', spark(a.h, 100, 30));
+      if (Math.abs(a.v - a.prev) > a.b * a.s * .8)
+        a.el.animate([{backgroundColor: up ? 'rgba(0,255,135,.28)' : 'rgba(255,0,85,.28)'}, {backgroundColor: 'rgba(0,255,135,.05)'}], {duration: 700});
+      a.prev = a.v;
+    });
+    const T = total(); tickN++;
+    SER[0].push(T); SER[0].shift();
+    [1, 2].forEach(k => { if (tickN % EVERY[k] === 0){ SER[k].push(T); SER[k].shift(); } else SER[k][59] = T; });
+    const H = SER[per];
+    num.textContent = fmt(T);
+    num.classList.remove('up', 'dn'); num.classList.add(T >= tPrev ? 'up' : 'dn');
+    clearTimeout(ft); ft = setTimeout(() => num.classList.remove('up', 'dn'), 380);
+    tPrev = T;
+    const d = T - H[0], pc = d / H[0] * 100;
+    dl.className = 'delta ' + (d >= 0 ? 'up-c' : 'dn-c');
+    dl.textContent = (d >= 0 ? '▲ ' : '▼ ') + sgn(d) + fmt(Math.abs(d)) + ' (' + sgn(pc) + Math.abs(pc).toFixed(3) + '%) · ' + DICT[lang]['bal_d' + (per + 1)];
+    chart.classList.toggle('dn', d < 0);
+    chart.querySelector('.l').setAttribute('d', spark(H, 100, 40));
+    chart.querySelector('.a').setAttribute('d', spark(H, 100, 40, true));
+  }
+  render();
+
+  /* тики рынка: у каждого счёта свой ритм */
+  /* переключатель периода */
+  document.getElementById('balPeriods').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    per = +b.dataset.p;
+    e.currentTarget.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
+    sound(true); render();
+  });
+
+  /* живая лента сделок: каждая сделка реально двигает счёт */
+  const DEALS = [
+    {s:1, ru:'Продан портальный кристалл',      en:'Portal crystal sold'},
+    {s:1, ru:'Дивиденды мультивселенной',       en:'Multiverse dividends'},
+    {s:1, ru:'Выигрыш в межгалактический покер',en:'Won at intergalactic poker'},
+    {s:1, ru:'Донат на «Бардак V2»',            en:'Donation to “Bardak V2”'},
+    {s:1, ru:'Кэшбэк от Цитадели',              en:'Citadel cashback'},
+    {s:1, ru:'Продана партия шмекелей',         en:'Schmeckles batch sold'},
+    {s:-1,ru:'Ремонт портальной пушки',         en:'Portal gun repair'},
+    {s:-1,ru:'Налог измерения C-137',           en:'Dimension C-137 tax'},
+    {s:-1,ru:'Штраф от Совета Риков',           en:'Fine from the Council of Ricks'},
+    {s:-1,ru:'Опт энергетиков: Burn, Red Bull', en:'Bulk energy drinks: Burn, Red Bull'},
+    {s:-1,ru:'Скупердяй всё-таки заплатил',     en:'The penny-pincher finally paid'}
+  ];
+  const feed = document.getElementById('feed');
+  const dealTxt = el => { el.firstChild.textContent = el.dataset.ts + ' · ' + DEALS[el.dataset.k][lang]; };
+  function addDeal(anim){
+    const k = Math.random() * DEALS.length | 0, D = DEALS[k], a = ACC[Math.random() * ACC.length | 0];
+    const amt = a.b * (.001 + Math.random() * .006);
+    a.v += D.s * amt;
+    const el = document.createElement('div');
+    el.className = 'deal' + (anim ? ' new' : '');
+    el.dataset.k = k; el.dataset.ts = new Date().toTimeString().slice(0, 8);
+    el.innerHTML = '<span class="d-t"></span><span class="d-v ' + (D.s > 0 ? 'up-c' : 'dn-c') + '">' + (D.s > 0 ? '+' : '−') + fmt(amt) + '</span>';
+    dealTxt(el);
+    feed.insertBefore(el, feed.firstChild);
+    while (feed.children.length > 6) feed.lastChild.remove();
+  }
+  for (let i = 0; i < 5; i++) addDeal(false);
+  (function loop(){ setTimeout(() => { if (!document.hidden) addDeal(true); loop(); }, 1500 + Math.random() * 1800); })();
+
+  setInterval(() => {
+    if (document.hidden) return;
+    ACC.forEach(a => { if (Math.random() < .35 + a.s * 40) step(a); });
+    render();
+    feed.querySelectorAll('.deal').forEach(dealTxt);
+  }, 650);
+})();
 </script>
 </body>
 </html>
-
